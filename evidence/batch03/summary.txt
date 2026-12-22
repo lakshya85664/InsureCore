@@ -1,0 +1,10 @@
+InsureCore Batch 03 operations 2026-12-22T06:29:33.500Z
+PASS seven_services 
+PASS encrypted_snapshot 935dc04208cabe02315c3dd1d00075451b9af3716dbd1924274d0d13a2fa09b3
+PASS tamper_rejected 
+PASS sqlite_restore 32 authenticated objects
+PASS postgres_restore {"policies":7,"claims":2,"audit":26,"payments":2,"documents":2,"decisions":6,"deliveries":31,"reviews":1,"confirmations":1}
+PASS integrity_checks ledger and audit digest match
+PASS metrics_and_plans 
+PASS analytics_outage 503
+PASS recovery all services healthy

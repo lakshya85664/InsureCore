@@ -1,0 +1,13 @@
+InsureCore batch 01
+PASS docker
+PASS config
+PASS build
+PASS startup
+PASS services
+PASS rules
+PASS integration
+PASS dependencies
+PASS audit
+PASS format
+PASS chromium
+PASS browser

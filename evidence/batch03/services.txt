@@ -1,0 +1,8 @@
+NAME                       IMAGE                    COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+insurecore12-analytics-1   insurecore12-analytics   "uvicorn main:app --…"   analytics   14 minutes ago   Up 6 seconds (healthy)    
+insurecore12-api-1         insurecore12-api         "docker-entrypoint.s…"   api         14 minutes ago   Up 24 seconds (healthy)   
+insurecore12-postgres-1    postgres:17-alpine       "docker-entrypoint.s…"   postgres    45 minutes ago   Up 45 minutes (healthy)   5432/tcp
+insurecore12-redis-1       redis:7-alpine           "docker-entrypoint.s…"   redis       45 minutes ago   Up 45 minutes (healthy)   6379/tcp
+insurecore12-sandbox-1     insurecore12-sandbox     "docker-entrypoint.s…"   sandbox     14 minutes ago   Up 14 minutes (healthy)   
+insurecore12-web-1         insurecore12-web         "/docker-entrypoint.…"   web         14 minutes ago   Up 14 minutes (healthy)   127.0.0.1:18112->80/tcp
+insurecore12-worker-1      insurecore12-worker      "docker-entrypoint.s…"   worker      14 minutes ago   Up 18 seconds (healthy)   

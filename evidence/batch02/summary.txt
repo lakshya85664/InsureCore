@@ -1,0 +1,15 @@
+InsureCore batch 02
+PASS docker
+PASS config
+PASS cached_images
+PASS database
+PASS migration
+PASS startup
+PASS services
+PASS rules
+PASS integration
+PASS contracts
+PASS audit
+PASS format
+PASS chromium
+PASS browser
