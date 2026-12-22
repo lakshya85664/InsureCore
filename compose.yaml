@@ -1,0 +1,81 @@
+name: insurecore12
+x-health: &common
+  interval: 5s
+  timeout: 4s
+  retries: 24
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: insurecore
+      POSTGRES_USER: ic
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes: [records:/var/lib/postgresql/data]
+    healthcheck:
+      <<: *common
+      test: ["CMD","pg_isready","-U","ic","-d","insurecore"]
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      <<: *common
+      test: ["CMD","redis-cli","ping"]
+  analytics:
+    build: ./analytics
+    environment:
+      ENGINE_KEY: ${ENGINE_KEY:?}
+    healthcheck:
+      <<: *common
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+  api:
+    build: {context: ., target: api}
+    environment:
+      DATABASE_URL: postgres://ic_app:${APP_PASSWORD:?}@postgres/insurecore
+      REDIS_URL: redis://redis:6379
+      ENGINE: http://analytics:8000
+      ENGINE_KEY: ${ENGINE_KEY:?}
+      PROVIDER: http://sandbox:4300
+      SIGN_KEY: ${SIGN_KEY:?}
+      MASTER: ${MASTER:?}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      sandbox: {condition: service_healthy}
+      analytics: {condition: service_healthy}
+    healthcheck:
+      <<: *common
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4200/ready').then(r=>process.exit(r.ok?0:1))"]
+  sandbox:
+    build: {context: ., target: sandbox}
+    environment:
+      SIGN_KEY: ${SIGN_KEY:?}
+      ARCHIVE_KEY: ${ARCHIVE_KEY:?}
+      STORE: /store
+      CALLBACK: http://api:4200
+    volumes: [objects:/store]
+    healthcheck:
+      <<: *common
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4300/health').then(r=>process.exit(r.ok?0:1))"]
+  worker:
+    build: {context: ., target: worker}
+    environment:
+      DATABASE_URL: postgres://ic_worker:${WORKER_PASSWORD:?}@postgres/insurecore
+      SIGN_KEY: ${SIGN_KEY:?}
+      PROVIDER: http://sandbox:4300
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+    healthcheck:
+      <<: *common
+      test: ["CMD","node","-e","process.exit(Date.now()-Number(require('fs').readFileSync('/tmp/heartbeat','utf8'))<25000?0:1)"]
+  web:
+    build: {context: ., target: web}
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:18112:80"]
+    healthcheck:
+      <<: *common
+      test: ["CMD","wget","-qO-","http://127.0.0.1/health"]
+volumes:
+  records:
+  objects:

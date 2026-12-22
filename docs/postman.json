@@ -1,0 +1,476 @@
+{
+  "info": {
+    "name": "InsureCore \u2022 sandbox",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:18112/api/v1"
+    },
+    {
+      "key": "handle",
+      "value": "maya"
+    },
+    {
+      "key": "password",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/login",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"handle\": \"{{handle}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Rotate session",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/refresh",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Current account portfolio",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/desk",
+        "header": []
+      }
+    },
+    {
+      "name": "quote \u2022 holder or agent",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"quote\",\n  \"plan\": \"plus\",\n  \"insured\": 500000,\n  \"owner\": \"maya\"\n}"
+        }
+      }
+    },
+    {
+      "name": "issue \u2022 underwriter",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"issue\",\n  \"id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "renew \u2022 underwriter, final 30 days",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"renew\",\n  \"id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "endorse \u2022 holder",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"endorse\",\n  \"id\": 1,\n  \"nominee\": \"Demo nominee\"\n}"
+        }
+      }
+    },
+    {
+      "name": "file \u2022 holder",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"file\",\n  \"id\": 1,\n  \"incident\": \"2026-12-22\",\n  \"cause\": \"collision\",\n  \"loss\": 45000\n}"
+        }
+      }
+    },
+    {
+      "name": "upload \u2022 holder",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"upload\",\n  \"id\": 1,\n  \"content\": \"Synthetic repair invoice\"\n}"
+        }
+      }
+    },
+    {
+      "name": "assign \u2022 claims",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"assign\",\n  \"id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "approve \u2022 assigned claims officer",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"approve\",\n  \"id\": 1,\n  \"reason\": \"Evidence reviewed\"\n}"
+        }
+      }
+    },
+    {
+      "name": "decline \u2022 assigned claims officer",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"decline\",\n  \"id\": 1,\n  \"reason\": \"Evidence incomplete\"\n}"
+        }
+      }
+    },
+    {
+      "name": "appeal \u2022 holder",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"appeal\",\n  \"id\": 1,\n  \"reason\": \"Updated repair estimate\"\n}"
+        }
+      }
+    },
+    {
+      "name": "settle \u2022 finance",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/actions",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"settle\",\n  \"id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Authorized text evidence",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/documents/1",
+        "header": []
+      }
+    },
+    {
+      "name": "Assigned officer \u2022 generate advisory checklist",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/assist",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Acknowledge or dismiss advisory",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/feedback",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"disposition\": \"acknowledged\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Administrator metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/operations",
+        "header": []
+      }
+    },
+    {
+      "name": "Administrator retry of failed delivery",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/recover",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Signed provider callback \u2022 see docs/integrations.md",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/webhook",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "X-Time",
+            "value": "{{timestamp}}"
+          },
+          {
+            "key": "X-Sign",
+            "value": "{{signature}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"claim\": 1,\n  \"amount\": 44000,\n  \"receipt\": \"11111111-1111-4111-8111-111111111111\",\n  \"reference\": \"22222222-2222-4222-8222-222222222222\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Revoke session",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/logout",
+        "header": [
+          {
+            "key": "X-InsureCore",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    }
+  ]
+}

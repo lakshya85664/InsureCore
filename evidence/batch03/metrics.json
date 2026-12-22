@@ -1,0 +1,17 @@
+{
+  "captured": "2026-12-22T06:29:50.731Z",
+  "counts": {
+    "policies": 7,
+    "claims": 2,
+    "audit": 26,
+    "payments": 2,
+    "documents": 2,
+    "decisions": 6,
+    "deliveries": 31,
+    "reviews": 1,
+    "confirmations": 1
+  },
+  "failed": 0,
+  "overdue": 0,
+  "auditDigest": "75ac2601524bb54a6f804885d583702a7aefccc2bb4dab322c8e7044dd0f2db8"
+}
